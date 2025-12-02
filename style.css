@@ -1,0 +1,120 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Dark Gradient Background */
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0a0f1f, #000000, #111);
+    background-size: 200% 200%;
+    animation: bgMove 10s infinite alternate ease-in-out;
+    color: #ffffff;
+}
+
+/* Smooth animated gradient */
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Heading */
+h3 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #e6e6e6;
+    text-shadow: 0 0 15px rgba(0, 140, 255, 0.6);
+    animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+    0% { text-shadow: 0 0 5px #009dff; }
+    100% { text-shadow: 0 0 20px #00eaff; }
+}
+
+/* Dice Display – Glassmorphism + Neon */
+.dice-roller {
+    width: 200px;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    border-radius: 20px;
+
+    /* GLASS EFFECT */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* Border + Glow */
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 0 25px rgba(0, 170, 255, 0.5),
+        inset 0 0 15px rgba(0, 0, 0, 0.5);
+
+    margin-bottom: 25px;
+
+    /* Animation each time dice changes */
+    animation: rollEffect 0.5s ease-out;
+}
+
+/* Multi-animation effect (shake + pop + glow) */
+@keyframes rollEffect {
+    0% { transform: scale(0.7) rotate(-25deg); opacity: 0.6; filter: blur(3px); }
+    40% { transform: scale(1.2) rotate(10deg); opacity: 1; filter: blur(0px); }
+    60% { transform: scale(0.95) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Button – Neon + Glass */
+.rolldicebtn {
+    padding: 12px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+
+    /* Colors */
+    background: linear-gradient(45deg, #007bff, #00eaff);
+    color: #fff;
+
+    /* Glow */
+    box-shadow:
+        0 0 12px rgba(0, 130, 255, 0.8),
+        0 0 25px rgba(0, 200, 255, 0.6);
+
+    transition: 0.3s ease;
+}
+
+/* Hover glow + lift */
+.rolldicebtn:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 0 20px rgba(0, 200, 255, 0.9),
+        0 0 40px rgba(0, 150, 255, 0.7);
+}
+
+/* Click effect */
+.rolldicebtn:active {
+    transform: scale(0.92);
+}
+
+/* Extra Glow Pulse on Hover */
+.rolldicebtn:hover {
+    animation: pulseGlow 1s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 15px #009dff; }
+    100% { box-shadow: 0 0 35px #00eaff; }
+}
